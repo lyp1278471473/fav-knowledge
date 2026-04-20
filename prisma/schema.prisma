@@ -1,0 +1,181 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../apps/desktop/generated/prisma/client"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String            @id
+  platform         String            @default("cangzhi")
+  email            String?
+  phone            String?
+  username         String?           @map("username")
+  displayName      String?           @map("display_name")
+  avatarUrl        String?           @map("avatar_url")
+  accountName      String?           @map("account_name")
+  createdAt        DateTime          @default(now()) @map("created_at")
+  updatedAt        DateTime          @updatedAt @map("updated_at")
+  syncTasks        SyncTask[]
+  videos           Video[]
+  platformAccounts PlatformAccount[]
+
+  @@map("users")
+}
+
+model PlatformAccount {
+  id                String   @id
+  userId            String   @map("user_id")
+  platform          String
+  platformAccountId String   @map("platform_account_id")
+  accountName       String?  @map("account_name")
+  accountAvatar     String?  @map("account_avatar")
+  authStatus        String   @map("auth_status")
+  authMetadataJson  String?  @map("auth_metadata_json")
+  lastSyncAt        String?  @map("last_sync_at")
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([platform, platformAccountId])
+  @@map("platform_accounts")
+}
+
+model SyncTask {
+  id              String   @id
+  userId          String   @map("user_id")
+  platform        String   @default("douyin")
+  platformAccountId String? @map("platform_account_id")
+  syncMode        String   @default("by_date") @map("sync_mode")
+  syncScopeValue  String?  @map("sync_scope_value")
+  syncDate        String   @map("sync_date")
+  status          String
+  dataSource      String?  @map("data_source")
+  totalCount      Int      @default(0) @map("total_count")
+  successCount    Int      @default(0) @map("success_count")
+  failedCount     Int      @default(0) @map("failed_count")
+  errorMessage    String?  @map("error_message")
+  warningMessage String? @map("warning_message")
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("sync_tasks")
+}
+
+model Video {
+  id               String          @id
+  userId           String          @map("user_id")
+  platform         String
+  platformAccountId String?        @map("platform_account_id")
+  contentType      String          @default("video") @map("content_type")
+  platformVideoId  String          @map("platform_video_id")
+  title            String?
+  authorName       String?         @map("author_name")
+  authorId         String?         @map("author_id")
+  videoUrl         String?         @map("video_url")
+  coverUrl         String?         @map("cover_url")
+  durationSeconds  Int?            @map("duration_seconds")
+  publishedAt      String?         @map("published_at")
+  favoriteDate     String          @map("favorite_date")
+  favoriteTime     String          @map("favorite_time")
+  rawMetadataJson String?        @map("raw_metadata_json")
+  createdAt        DateTime        @default(now()) @map("created_at")
+  updatedAt        DateTime        @updatedAt @map("updated_at")
+  user             User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  transcript       VideoTranscript?
+  card             VideoCard?
+  analysisRuns     VideoAnalysisRun[]
+  keyframes        VideoKeyframe[]
+
+  @@map("videos")
+}
+
+model VideoTranscript {
+  id               String   @id
+  videoId          String   @unique @map("video_id")
+  transcriptSource String?  @map("transcript_source")
+  transcriptText   String   @map("transcript_text")
+  cleanedText      String   @map("cleaned_text")
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+  video            Video    @relation(fields: [videoId], references: [id], onDelete: Cascade)
+
+  @@map("video_transcripts")
+}
+
+model VideoCard {
+  id                  String   @id
+  videoId             String   @unique @map("video_id")
+  summaryShort        String   @map("summary_short")
+  summaryDetailed     String   @map("summary_detailed")
+  keyPointsJson       String   @map("key_points_json")
+  topicCategory       String   @map("topic_category")
+  keywordsJson        String   @map("keywords_json")
+  suggestedTagsJson   String   @map("suggested_tags_json")
+  recommendedToReview Boolean  @default(false) @map("recommended_to_review")
+  recommendedReason   String   @map("recommended_reason")
+  valueSummary        String   @default("") @map("value_summary")
+  userNote            String   @default("") @map("user_note")
+  analysisStatus      String   @map("analysis_status")
+  analysisError       String?  @map("analysis_error")
+  videoType           String?  @map("video_type")
+  deepAnalysisJson    String?  @map("deep_analysis_json")
+  markdownExportPath  String?  @map("markdown_export_path")
+  hasSteps            Boolean  @default(false) @map("has_steps")
+  platformExtraJson   String?  @map("platform_extra_json")
+  createdAt           DateTime @default(now()) @map("created_at")
+  updatedAt           DateTime @updatedAt @map("updated_at")
+  video               Video    @relation(fields: [videoId], references: [id], onDelete: Cascade)
+
+  @@map("video_cards")
+}
+
+model VideoAnalysisRun {
+  id                 String   @id
+  videoId            String   @map("video_id")
+  preset             String
+  includeScreenshots Boolean  @default(true) @map("include_screenshots")
+  exportMarkdown     Boolean  @default(false) @map("export_markdown")
+  frameCount         Int      @default(0) @map("frame_count")
+  status             String
+  errorMessage       String?  @map("error_message")
+  sourceVideoPath    String?  @map("source_video_path")
+  audioPath          String?  @map("audio_path")
+  notePath           String?  @map("note_path")
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+  video              Video    @relation(fields: [videoId], references: [id], onDelete: Cascade)
+  keyframes          VideoKeyframe[]
+
+  @@map("video_analysis_runs")
+}
+
+model VideoKeyframe {
+  id              String   @id
+  videoId         String   @map("video_id")
+  runId           String   @map("run_id")
+  timestampMs     Int      @map("timestamp_ms")
+  imagePath       String   @map("image_path")
+  visibleText     String   @default("") @map("visible_text")
+  frameSummary    String   @default("") @map("frame_summary")
+  frameType       String   @default("other") @map("frame_type")
+  importanceScore Int      @default(0) @map("importance_score")
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+  video           Video    @relation(fields: [videoId], references: [id], onDelete: Cascade)
+  run             VideoAnalysisRun @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@map("video_keyframes")
+}
+
+model AppSetting {
+  key       String   @id
+  value     String?
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("app_settings")
+}

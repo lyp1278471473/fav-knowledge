@@ -1,0 +1,97 @@
+{
+  "name": "dy-fav-knowledge",
+  "version": "0.1.0",
+  "productName": "藏知",
+  "description": "Local-first Electron app that turns Douyin favorites into searchable knowledge cards.",
+  "private": true,
+  "license": "MIT",
+  "author": "lyp1278471473",
+  "homepage": "https://github.com/lyp1278471473/fav-knowledge#readme",
+  "bugs": {
+    "url": "https://github.com/lyp1278471473/fav-knowledge/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lyp1278471473/fav-knowledge.git"
+  },
+  "keywords": [
+    "electron",
+    "react",
+    "prisma",
+    "sqlite",
+    "playwright",
+    "ai",
+    "douyin",
+    "knowledge-base",
+    "desktop-app",
+    "local-first"
+  ],
+  "main": "apps/desktop/renderer/dist-electron/index.js",
+  "dependencies": {
+    "@prisma/client": "^6.7.0",
+    "playwright": "^1.59.1"
+  },
+  "devDependencies": {
+    "electron-builder": "^26.0.12",
+    "prisma": "^6.7.0"
+  },
+  "workspaces": [
+    "apps/desktop"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace apps/desktop",
+    "build": "npm run build --workspace apps/desktop",
+    "icons:generate": "node scripts/generate-icon-png.mjs",
+    "patch:win-icons": "node scripts/patch-windows-icons.mjs",
+    "dist:win": "npm run icons:generate && npm run prisma:generate && npm run build && electron-builder --win dir --x64 && npm run patch:win-icons && powershell -NoProfile -Command \"if (Test-Path 'release\\\\cangzhi-win-x64.zip') { Remove-Item 'release\\\\cangzhi-win-x64.zip' -Force }; Compress-Archive -Path 'release\\\\win-unpacked\\\\*' -DestinationPath 'release\\\\cangzhi-win-x64.zip' -CompressionLevel Optimal\"",
+    "dist:win:portable": "npm run icons:generate && npm run prisma:generate && npm run build && electron-builder --win portable --x64 && npm run patch:win-icons",
+    "preview": "npm run preview --workspace apps/desktop",
+    "prisma:generate": "prisma generate --schema prisma/schema.prisma",
+    "prisma:push": "prisma db push --schema prisma/schema.prisma",
+    "postinstall": "npm run prisma:generate"
+  },
+  "build": {
+    "appId": "com.cangzhi.desktop",
+    "productName": "藏知",
+    "icon": "build/icon.png",
+    "directories": {
+      "buildResources": "build",
+      "output": "release"
+    },
+    "files": [
+      "build/icon.png",
+      "apps/desktop/dist/renderer/**/*",
+      "apps/desktop/renderer/dist-electron/**/*",
+      "apps/desktop/generated/prisma/**/*",
+      "!apps/desktop/node_modules{,/**}",
+      "!data{,/**}",
+      "!output{,/**}",
+      "!docs{,/**}",
+      "!*.log",
+      "!.env",
+      "!.env.*",
+      "!figma-thumbnail.png"
+    ],
+    "extraMetadata": {
+      "main": "apps/desktop/renderer/dist-electron/index.js"
+    },
+    "electronDist": "node_modules/electron/dist",
+    "asar": true,
+    "asarUnpack": [
+      "apps/desktop/generated/prisma/client/*.dll.node"
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "cangzhi-portable-${version}-${arch}.${ext}"
+    }
+  }
+}

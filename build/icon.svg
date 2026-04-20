@@ -1,0 +1,53 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="88" y1="64" x2="432" y2="456" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4C6EF5" />
+      <stop offset="1" stop-color="#2746B6" />
+    </linearGradient>
+    <linearGradient id="cardFront" x1="208" y1="108" x2="398" y2="368" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFDFC" />
+      <stop offset="1" stop-color="#F3F6FF" />
+    </linearGradient>
+    <linearGradient id="cardBack" x1="142" y1="142" x2="322" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#DEE7FF" />
+      <stop offset="1" stop-color="#C7D6FF" />
+    </linearGradient>
+    <linearGradient id="tray" x1="108" y1="304" x2="404" y2="432" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1E3891" />
+      <stop offset="1" stop-color="#142A73" />
+    </linearGradient>
+    <radialGradient id="shine" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(160 112) rotate(44.8) scale(244 197)">
+      <stop stop-color="#FFFFFF" stop-opacity="0.38" />
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <rect x="32" y="32" width="448" height="448" rx="108" fill="url(#bg)" />
+  <rect x="32" y="32" width="448" height="448" rx="108" fill="url(#shine)" />
+
+  <g opacity="0.18">
+    <rect x="114" y="338" width="286" height="74" rx="28" fill="#08153F" />
+  </g>
+
+  <g transform="rotate(-8 230 250)">
+    <rect x="148" y="126" width="168" height="232" rx="30" fill="#1A3284" opacity="0.18" />
+    <rect x="142" y="120" width="168" height="232" rx="30" fill="url(#cardBack)" />
+    <rect x="170" y="164" width="92" height="18" rx="9" fill="#8EA6F8" />
+    <rect x="170" y="198" width="74" height="14" rx="7" fill="#AABAFB" />
+  </g>
+
+  <g>
+    <rect x="201" y="109" width="172" height="248" rx="34" fill="#11296E" opacity="0.18" />
+    <rect x="192" y="100" width="172" height="248" rx="34" fill="url(#cardFront)" />
+    <path d="M304 92H336C348.15 92 358 101.85 358 114V177L320 154L282 177V114C282 101.85 291.85 92 304 92Z" fill="#F2B24A" />
+    <rect x="224" y="158" width="94" height="22" rx="11" fill="#3B5BDB" />
+    <rect x="224" y="198" width="108" height="16" rx="8" fill="#9CB0F8" />
+    <rect x="224" y="228" width="82" height="16" rx="8" fill="#C3D0FF" />
+  </g>
+
+  <g>
+    <path d="M104 310C104 286.804 122.804 268 146 268H366C389.196 268 408 286.804 408 310V381C408 404.196 389.196 423 366 423H146C122.804 423 104 404.196 104 381V310Z" fill="url(#tray)" />
+    <path d="M104 321C104 297.804 122.804 279 146 279H366C389.196 279 408 297.804 408 321V339H104V321Z" fill="#3858D4" />
+    <rect x="150" y="300" width="212" height="20" rx="10" fill="#6E89F6" opacity="0.9" />
+  </g>
+</svg>
